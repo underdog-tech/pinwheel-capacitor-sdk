@@ -34,7 +34,7 @@
     "vite": "^6.4.4"
   },
   "overrides": {
-    "tar": ">=7.5.16"
+    "tar": "^8.0.0"
   },
   "author": "Pinwheel",
   "license": "MIT"
