@@ -12,8 +12,7 @@ let package = Package(
             targets: ["PinwheelPlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", "6.0.0" ..< "9.0.0"),
-        .package(url: "https://github.com/underdog-tech/pinwheel-ios-sdk", from: "4.1.0")
+        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", "6.0.0" ..< "9.0.0")
     ],
     targets: [
         .target(
@@ -21,8 +20,9 @@ let package = Package(
             dependencies: [
                 .product(name: "Capacitor", package: "capacitor-swift-pm"),
                 .product(name: "Cordova", package: "capacitor-swift-pm"),
-                .product(name: "PinwheelSDK", package: "pinwheel-ios-sdk")
+                "PinwheelSDK"
             ],
-            path: "ios/Sources/PinwheelPlugin")
+            path: "ios/Sources/PinwheelPlugin"),
+        .binaryTarget(name: "PinwheelSDK", path: "ios/Frameworks/PinwheelSDK.xcframework")
     ]
 )

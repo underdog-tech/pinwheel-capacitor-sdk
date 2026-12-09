@@ -17,4 +17,5 @@ if ! grep -qF "## [$VERSION]" CHANGELOG.md && ! grep -qF "## ${VERSION}" CHANGEL
 fi
 
 echo ">> CHANGELOG.md contains an entry for $VERSION."
+bash scripts/check-ios-sdk.sh
 echo ">> Version check passed."

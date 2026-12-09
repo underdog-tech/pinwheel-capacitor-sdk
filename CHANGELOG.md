@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.0]
+
+#### Notes
+
+- Bundles `PinwheelSDK.xcframework` (4.1.1, which adds SSE support for Link) directly inside the npm package and points both CocoaPods and SwiftPM at it, removing the dependency on CocoaPods trunk and eliminating SwiftPM/CocoaPods version drift.
+- Removes unused `PinwheelPlugin.podspec` and adds CI verification for the vendored iOS binary.
+
 ## [4.1.0]
 
 #### Notes

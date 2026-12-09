@@ -49,6 +49,9 @@ jobs:
       - run:
           name: Lint
           command: npm run lint
+      - run:
+          name: Verify npm package contents
+          command: npm pack --dry-run
 
   # Manual approval gate — a human must approve in the CircleCI UI before
   # any publish jobs run. Defined as a workflow step (type: approval).
@@ -71,8 +74,39 @@ jobs:
       - run:
           name: Publish to npm
           command: |
+            set -euo pipefail
+            # Refuse to publish from a superseded approval if the release branch has moved on.
+            git fetch origin "$CIRCLE_BRANCH" --depth=1
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+              echo "ERROR: HEAD ($(git rev-parse --short HEAD)) is no longer at origin/$CIRCLE_BRANCH ($(git rev-parse --short FETCH_HEAD)). Approve the latest workflow instead." >&2
+              exit 1
+            fi
+
             echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
-            npm publish --access public
+
+            PKG_NAME="$(node -e "console.log(JSON.parse(require('fs').readFileSync('package.json','utf8')).name)")"
+            VERSION="$(node -e "console.log(JSON.parse(require('fs').readFileSync('package.json','utf8')).version)")"
+
+            # Fail fast if the exact version is already published (or if the registry lookup fails).
+            set +e
+            PUBLISHED_VERSIONS="$(npm view "$PKG_NAME" versions --json 2>&1)"
+            VIEW_STATUS=$?
+            set -e
+            if [ "$VIEW_STATUS" -ne 0 ]; then
+              echo "ERROR: Could not query npm registry for $PKG_NAME:" >&2
+              echo "$PUBLISHED_VERSIONS" >&2
+              exit 1
+            fi
+            if node -e "const v = JSON.parse(process.argv[1]); const list = Array.isArray(v) ? v : [v]; process.exit(list.includes(process.argv[2]) ? 0 : 1);" "$PUBLISHED_VERSIONS" "$VERSION"; then
+              echo "ERROR: ${PKG_NAME}@${VERSION} is already published on npm. Refusing to republish." >&2
+              exit 1
+            fi
+
+            if [ "$CIRCLE_BRANCH" = "main" ]; then
+              npm publish --access public
+            else
+              npm publish --access public --tag next
+            fi
 
 # ---------------------------------------------------------------------------
 # Workflows

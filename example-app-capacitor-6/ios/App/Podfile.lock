@@ -1,22 +1,14 @@
 PODS:
-  - Capacitor (6.2.1):
+  - Capacitor (6.2.2):
     - CapacitorCordova
-  - CapacitorCordova (6.2.1)
-  - PinwheelCapacitorSdk (4.0.0):
+  - CapacitorCordova (6.2.2)
+  - PinwheelCapacitorSdk (4.2.0):
     - Capacitor
-    - PinwheelSDK (= 4.0.0)
-  - PinwheelSDK (4.0.0):
-    - PinwheelSDK/PinwheelLinkSDK (= 4.0.0)
-  - PinwheelSDK/PinwheelLinkSDK (4.0.0)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
   - PinwheelCapacitorSdk (from `../../..`)
-
-SPEC REPOS:
-  trunk:
-    - PinwheelSDK
 
 EXTERNAL SOURCES:
   Capacitor:
@@ -27,11 +19,10 @@ EXTERNAL SOURCES:
     :path: "../../.."
 
 SPEC CHECKSUMS:
-  Capacitor: c95400d761e376be9da6be5a05f226c0e865cebf
-  CapacitorCordova: 8d93e14982f440181be7304aa9559ca631d77fff
-  PinwheelCapacitorSdk: 90d5eae7b287b9d98bdf950057eb34e53b3db4af
-  PinwheelSDK: 10ef63a296940bf271620cf5767fb20131abeedf
+  Capacitor: 6591a78b923b7e6dde28506ffeea820356e68013
+  CapacitorCordova: c2c76283b5c00cf6073bab0b1311e3b10bd17254
+  PinwheelCapacitorSdk: d10c0b5313f9cf914aecfacdaa40c5a045d6ba1c
 
-PODFILE CHECKSUM: 6c93decb93e915d8a0ff885e362edf354ed5e40d
+PODFILE CHECKSUM: b5a6ba9d37866a06915e957caeacdde2435f7612
 
 COCOAPODS: 1.16.2
