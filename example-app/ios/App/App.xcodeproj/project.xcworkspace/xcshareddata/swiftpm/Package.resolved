@@ -1,5 +1,5 @@
 {
-  "originHash" : "38baf8c8f31f19ecf64cd5179cc549645bf52c4a5af59de2941f365e20555ba0",
+  "originHash" : "79e5d251fa3b4e196c9bcf1d2f27addd49fc8217798a4522815b8087f01dff44",
   "pins" : [
     {
       "identity" : "capacitor-swift-pm",
@@ -8,15 +8,6 @@
       "state" : {
         "revision" : "89e0d8ec2321025f549ddb19259a717467943b97",
         "version" : "8.4.3"
-      }
-    },
-    {
-      "identity" : "pinwheel-ios-sdk",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/underdog-tech/pinwheel-ios-sdk",
-      "state" : {
-        "revision" : "e01c3d63a9eb2e6f245baa2db15cea951681eda6",
-        "version" : "4.0.1"
       }
     }
   ],

@@ -39,7 +39,11 @@ await Pinwheel.open({
 ## iOS Notes
 
 - Add `NSCameraUsageDescription` if you use flows that require camera access.
-- This wrapper requires **PinwheelSDK >= 4.1.0**.
+- Bundles the Pinwheel iOS SDK (`PinwheelSDK.xcframework`). No separate CocoaPods or SwiftPM dependency is needed.
+- **Upgrading from earlier versions:**
+  - If you previously added `pinwheel-ios-sdk` as its own Swift package next to the plugin, remove it to avoid duplicate `PinwheelSDK` target conflicts.
+  - If your `Podfile` (or another pod in your app) still pulls in the standalone `PinwheelSDK` CocoaPod, remove it or coordinate migration—CocoaPods rejects builds with two `PinwheelSDK.xcframework` copies.
+  - The legacy `PinwheelPlugin.podspec` alias was removed in `4.2.0`; if your `Podfile` manually references `pod 'PinwheelPlugin'`, switch it to `PinwheelCapacitorSdk` (or run `npx cap sync ios`, which updates it automatically).
 
 ## Android Notes
 
